@@ -1,0 +1,67 @@
+# Default DreamGym Configuration
+
+reasoning_model:
+  model:
+    name: "gpt-4"
+    temperature: 0.7
+    max_tokens: 2048
+  use_chain_of_thought: true
+  validation_threshold: 0.7
+  max_reasoning_steps: 10
+  retry_on_invalid: true
+  max_retries: 3
+
+policy_model:
+  name: "gpt-4"
+  temperature: 0.7
+  max_tokens: 2048
+
+buffer:
+  capacity: 100000
+  initial_real_data_size: 1000
+  synthetic_ratio: 0.8
+  quality_threshold: 0.6
+  sampling_temperature: 1.0
+  prioritize_recent: false
+  storage_backend: "memory"
+  storage_path: "data/experiences"
+
+curriculum:
+  difficulty_increment: 0.1
+  success_threshold: 0.8
+  task_generation_batch: 10
+  evaluation_window: 20
+  min_difficulty: 0.0
+  max_difficulty: 1.0
+  diversity_weight: 0.3
+
+rl:
+  algorithm: "ppo"
+  learning_rate: 0.00003
+  batch_size: 64
+  num_epochs: 5
+  clip_range: 0.2
+  discount_factor: 0.99
+  gae_lambda: 0.95
+  value_loss_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  gradient_accumulation_steps: 1
+
+training:
+  num_iterations: 1000
+  episodes_per_iteration: 10
+  max_episode_steps: 50
+  eval_frequency: 10
+  save_frequency: 50
+  num_eval_episodes: 20
+  checkpoint_dir: "data/checkpoints"
+  log_dir: "logs"
+  use_wandb: false
+  wandb_project: "dreamgym"
+  seed: 42
+
+environment:
+  env_type: "webarena"
+  max_steps: 50
+  reward_scale: 1.0
